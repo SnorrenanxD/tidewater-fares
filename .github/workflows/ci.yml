@@ -16,7 +16,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-        env: TIDEWATER_VERSION: ${{ github.sha }}
+        env: 
+          TIDEWATER_VERSION: ${{ github.sha }}
       - uses: actions/upload-artifact@v7
         with:
           name: site
