@@ -4,6 +4,6 @@ runs:
   steps:
     - uses: actions/setup
       with:
-        node-version: 24
+        node-version: 22
     - run: npm ci
       shell: bash
