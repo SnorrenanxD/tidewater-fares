@@ -11,13 +11,16 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: ./.github/actions/setup
-        with:
-          node-version: 22
-      - run: npm ci
       - run: npm test
       - run: npm run build
         env: 
           TIDEWATER_VERSION: ${{ github.sha }}
+      - name: Check the page has no broken values
+        run: |
+          if grep -nE 'NaN|undefined' dist/index.html; then
+            echo "::error::dist/index.html contains NaN or undefined"
+            exit 1
+          fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with:
           path: dist
@@ -26,6 +29,9 @@ jobs:
     needs: checks
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write
