@@ -2,7 +2,7 @@ name: Setup
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v7.1.0
+    - uses: actions/setup
       with:
         node-version: 24
     - run: npm ci
